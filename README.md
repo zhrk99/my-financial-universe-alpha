@@ -1,26 +1,23 @@
-# My Financial Universe V1.2 Alpha - Fase 3
+# My Financial Universe V1.2 Alpha Revision 1
 
-Website statis mobile-first, siap upload ke GitHub Pages. Ini versi **Alpha**, bukan pengganti V1.1.
+Mobile-first website for GitHub Pages. **Alpha, not a production replacement.**
 
 ## Deploy
-Upload isi ZIP ke root repository Alpha GitHub Pages, dengan folder `css/`, `js/`, `tests/` tetap utuh. Untuk GitHub Free gunakan repository Public. Jangan upload backup pribadi.
+Upload the extracted contents (not the ZIP itself) to the root of your GitHub Pages Alpha repository. Keep `css/`, `js/`, and `tests/` directories intact. Back up the current Alpha data before replacing files. Use Chrome Android and refresh after deployment.
 
-## Fitur baru Fase 3
-- Pinjaman lama aktif dengan saldo awal pokok dan total kewajiban terpisah.
-- Pengajuan baru: Draft -> Diajukan -> Disetujui -> Dicairkan/Aktif; pengajuan dapat ditolak.
-- Pencairan mencatat dana bersih setelah biaya potong ke rekening dan menambah pokok/total kewajiban dalam transaksi yang sama.
-- Jadwal cicilan bulanan manual dari tanggal pertama dan nominal referensi.
-- Pembayaran cicilan dengan bagian pokok dan pengurangan kewajiban kontraktual, terhubung ke rekening dan jadwal.
-- Pembatalan pembayaran memulihkan saldo, kewajiban, dan status jadwal.
-- Dashboard menampilkan saldo likuid, aset, utang pokok, dan tagihan tercatat.
-- Migrasi V1.1 melalui file picker tanpa filter atau paste JSON biasa.
+## Revision 1
+- Formatted rupiah inputs with Indonesian thousands separators, while storing integer rupiah values.
+- Different income and expense categories, including Gaji, Bonus/THR, Insentif, Side Hustle/Freelance, and Groceries.
+- Credit card accounts in **Lainnya → Tambah kartu kredit**: limit, opening balance, statement day, due day.
+- `+ → Kartu kredit` records a purchase as a category expense and increases card debt without reducing bank balance.
+- `+ → Bayar kartu` reduces bank balance and card debt without creating a second category expense.
+- Card debt is included in net worth. Card limit checks and reversal safety checks.
+- Continues Phase 3 loan applications, disbursements, installments, and cancellation.
+- Preserves the `mfu_v12_alpha` Local Storage key and reads Phase 3 records without `creditCards`.
 
-## Batasan penting
-- Nominal pokok, bunga, biaya, dan total kewajiban harus diverifikasi dari kontrak atau aplikasi penyedia pinjaman. Tidak ada perhitungan otomatis bunga flat/efektif pada Fase 3.
-- Jadwal cicilan hanya dibuat sekali per pinjaman; belum bisa diedit. Pembayaran berbeda dari nominal jadwal bisa dicatat manual tanpa menandai jadwal lunas.
-- Pinjaman lama hasil migrasi V1.1 **belum dapat dibedakan otomatis antara pokok dan kewajiban kontraktual**. Harus diverifikasi sebelum transaksi aktual.
-- Pengajuan baru tidak menambah saldo sampai status disetujui dan pencairan dikonfirmasi.
-- Simulasi konsolidasi utang belum ada (Fase 5).
-- Data Alpha menggunakan `localStorage` key `mfu_v12_alpha`, sama dengan Fase 2 pada origin yang sama. Buat backup Alpha sebelum memperbarui website.
-- Export Alpha JSON **tidak terenkripsi**. Jangan mengunggah file backup ke repository GitHub.
-- Pengujian otomatis: `node --test tests/*.test.mjs`. Belum diuji langsung pada perangkat Android pengguna.
+## Known limitations
+- The income category **Pembayaran Piutang** is a label only; a receivables ledger is not yet implemented. Do not use it to count repayment of an already-recorded receivable as new income.
+- Card statement generation, interest, fees, minimum payments, installment conversion, refunds, and billing-cycle projections are not yet implemented. Statement/due days are reference fields only.
+- No encrypted Alpha backup yet. Exported JSON contains personal financial information.
+- The UI is not yet tested on the user's Android device. Unit tests: `node --test tests/*.test.mjs`.
+- Do not upload backup JSON or real financial data to a public GitHub repository.
