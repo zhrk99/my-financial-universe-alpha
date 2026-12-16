@@ -1,23 +1,28 @@
-# My Financial Universe V1.2 Alpha — Fase 1
+# My Financial Universe V1.2 Alpha — Fase 2
 
-**Status:** prototype Fase 1, bukan pengganti V1.1.
+Website mobile-first untuk GitHub Pages. **Alpha untuk pengujian, jangan mengganti V1.1 aktif.**
 
-## Menjalankan
-Upload seluruh isi folder ini ke hosting statis HTTPS seperti GitHub Pages, atau jalankan server lokal untuk pengujian. Jangan buka `index.html` langsung lewat `file://` karena modul ES dapat diblokir browser.
+## Deploy
+1. Buat repository GitHub baru `my-financial-universe-alpha` (Public untuk GitHub Pages gratis).
+2. Unggah **isi ZIP** ke root repository, mempertahankan folder `css/`, `js/`, `tests/`.
+3. Settings → Pages → Deploy from a branch → `main` → `/(root)` → Save.
+4. Buka URL GitHub Pages di Chrome Android dan buat shortcut melalui menu browser.
 
-## Fitur yang berfungsi
-- Data model v2 dan penyimpanan Alpha terpisah: `mfu_v12_alpha`.
-- Transaksi terpusat: pemasukan, pengeluaran, transfer, pencairan dan pembayaran pinjaman (engine), void.
-- Rekening likuid/terkunci, saldo dan sisa pokok/kontraktual.
-- Pratinjau dan impor backup JSON V1.1, rekonsiliasi saldo, laporan peringatan.
-- Ekspor JSON Alpha (belum terenkripsi).
-- Uji unit: `node --test tests/core.test.mjs`.
+## Yang sudah berfungsi
+- Bottom navigation lima tab, dashboard, Privacy Mode.
+- Floating + dan bottom sheet untuk pemasukan, pengeluaran, transfer.
+- Tambah rekening, saldo likuid/terkunci, riwayat transaksi, filter, pembatalan.
+- Preview migrasi V1.1, rekonsiliasi saldo, impor JSON via file picker tanpa `accept`, atau paste JSON.
+- Restore/Export Alpha JSON biasa, tanpa upload data ke server.
+- Data disimpan pada Local Storage key `mfu_v12_alpha`.
 
-## Batasan penting
-- Antarmuka Fase 1 hanya menyediakan rekening, pemasukan, pengeluaran, transfer, pembatalan, pratinjau migrasi. Antarmuka pinjaman baru dan cicilan akan ditambahkan pada Fase 3.
-- **Jangan upload backup ke repository publik.** Migrasi terjadi lokal di browser.
-- Migrasi V1.1 mengasumsikan saldo kewajiban lama sebagai saldo pokok sekaligus kewajiban kontraktual, untuk sementara. Semua pinjaman hasil migrasi ditandai perlu verifikasi.
-- Jika ada transaksi transfer yang tidak lengkap, migrasi memberi peringatan dan saldo mungkin berbeda. Jangan gunakan hasil migrasi sebelum selisih diselesaikan.
-- Backup terenkripsi V1.1 perlu dibuka melalui V1.1 dan diekspor sebagai JSON biasa sebelum dimigrasikan. Hapus file JSON biasa setelah selesai.
-- Tidak ada enkripsi data Local Storage. Jangan gunakan data sensitif nyata untuk uji Alpha.
-- Tidak ada sinkronisasi antar perangkat.
+## Batasan
+- Belum ada UI pencairan/pembayaran pinjaman baru, budgeting, goals, simulasi, recurring rules, atau Safety Check 2.0.
+- Backup terenkripsi V1.1 belum didukung langsung. Buka di V1.1 lalu ekspor JSON biasa.
+- Pinjaman hasil migrasi perlu verifikasi saldo pokok vs kewajiban kontraktual.
+- Jangan unggah JSON backup ke GitHub atau membagikannya. Hapus salinan JSON biasa setelah selesai.
+- Jika sebelumnya menggunakan Fase 1 pada origin GitHub Pages yang sama, data Alpha pada key yang sama dapat terbaca. Gunakan repository terpisah dari V1.1.
+- File modular perlu disajikan melalui HTTP(S), tidak bisa diandalkan jika dibuka langsung sebagai `file://`.
+
+## Tests
+`node --test tests/core.test.mjs`
