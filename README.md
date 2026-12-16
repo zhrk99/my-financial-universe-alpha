@@ -1,28 +1,26 @@
-# My Financial Universe V1.2 Alpha — Fase 2
+# My Financial Universe V1.2 Alpha - Fase 3
 
-Website mobile-first untuk GitHub Pages. **Alpha untuk pengujian, jangan mengganti V1.1 aktif.**
+Website statis mobile-first, siap upload ke GitHub Pages. Ini versi **Alpha**, bukan pengganti V1.1.
 
 ## Deploy
-1. Buat repository GitHub baru `my-financial-universe-alpha` (Public untuk GitHub Pages gratis).
-2. Unggah **isi ZIP** ke root repository, mempertahankan folder `css/`, `js/`, `tests/`.
-3. Settings → Pages → Deploy from a branch → `main` → `/(root)` → Save.
-4. Buka URL GitHub Pages di Chrome Android dan buat shortcut melalui menu browser.
+Upload isi ZIP ke root repository Alpha GitHub Pages, dengan folder `css/`, `js/`, `tests/` tetap utuh. Untuk GitHub Free gunakan repository Public. Jangan upload backup pribadi.
 
-## Yang sudah berfungsi
-- Bottom navigation lima tab, dashboard, Privacy Mode.
-- Floating + dan bottom sheet untuk pemasukan, pengeluaran, transfer.
-- Tambah rekening, saldo likuid/terkunci, riwayat transaksi, filter, pembatalan.
-- Preview migrasi V1.1, rekonsiliasi saldo, impor JSON via file picker tanpa `accept`, atau paste JSON.
-- Restore/Export Alpha JSON biasa, tanpa upload data ke server.
-- Data disimpan pada Local Storage key `mfu_v12_alpha`.
+## Fitur baru Fase 3
+- Pinjaman lama aktif dengan saldo awal pokok dan total kewajiban terpisah.
+- Pengajuan baru: Draft -> Diajukan -> Disetujui -> Dicairkan/Aktif; pengajuan dapat ditolak.
+- Pencairan mencatat dana bersih setelah biaya potong ke rekening dan menambah pokok/total kewajiban dalam transaksi yang sama.
+- Jadwal cicilan bulanan manual dari tanggal pertama dan nominal referensi.
+- Pembayaran cicilan dengan bagian pokok dan pengurangan kewajiban kontraktual, terhubung ke rekening dan jadwal.
+- Pembatalan pembayaran memulihkan saldo, kewajiban, dan status jadwal.
+- Dashboard menampilkan saldo likuid, aset, utang pokok, dan tagihan tercatat.
+- Migrasi V1.1 melalui file picker tanpa filter atau paste JSON biasa.
 
-## Batasan
-- Belum ada UI pencairan/pembayaran pinjaman baru, budgeting, goals, simulasi, recurring rules, atau Safety Check 2.0.
-- Backup terenkripsi V1.1 belum didukung langsung. Buka di V1.1 lalu ekspor JSON biasa.
-- Pinjaman hasil migrasi perlu verifikasi saldo pokok vs kewajiban kontraktual.
-- Jangan unggah JSON backup ke GitHub atau membagikannya. Hapus salinan JSON biasa setelah selesai.
-- Jika sebelumnya menggunakan Fase 1 pada origin GitHub Pages yang sama, data Alpha pada key yang sama dapat terbaca. Gunakan repository terpisah dari V1.1.
-- File modular perlu disajikan melalui HTTP(S), tidak bisa diandalkan jika dibuka langsung sebagai `file://`.
-
-## Tests
-`node --test tests/core.test.mjs`
+## Batasan penting
+- Nominal pokok, bunga, biaya, dan total kewajiban harus diverifikasi dari kontrak atau aplikasi penyedia pinjaman. Tidak ada perhitungan otomatis bunga flat/efektif pada Fase 3.
+- Jadwal cicilan hanya dibuat sekali per pinjaman; belum bisa diedit. Pembayaran berbeda dari nominal jadwal bisa dicatat manual tanpa menandai jadwal lunas.
+- Pinjaman lama hasil migrasi V1.1 **belum dapat dibedakan otomatis antara pokok dan kewajiban kontraktual**. Harus diverifikasi sebelum transaksi aktual.
+- Pengajuan baru tidak menambah saldo sampai status disetujui dan pencairan dikonfirmasi.
+- Simulasi konsolidasi utang belum ada (Fase 5).
+- Data Alpha menggunakan `localStorage` key `mfu_v12_alpha`, sama dengan Fase 2 pada origin yang sama. Buat backup Alpha sebelum memperbarui website.
+- Export Alpha JSON **tidak terenkripsi**. Jangan mengunggah file backup ke repository GitHub.
+- Pengujian otomatis: `node --test tests/*.test.mjs`. Belum diuji langsung pada perangkat Android pengguna.
